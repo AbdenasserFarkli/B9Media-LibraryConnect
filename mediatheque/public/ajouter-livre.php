@@ -25,6 +25,7 @@ $erronumber=true;
   } catch (PDOException $e) {
     $message = "Une erreur est survenue. Veuillez réessayer.";
     $error = true;
+    exit;
   }
   if (!$error) {
     $id = $pdo->lastInsertId();

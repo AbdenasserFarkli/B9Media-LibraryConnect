@@ -7,19 +7,47 @@ if (!isset($_SESSION['ID-user'])) {
   header("Location: login.php");
   exit;
 }
+
 require_once __DIR__ . '/../config/db.php';
-$id = $_GET['ouvrage_id'];
-$quarygetdata = "SELECT  Ouvrages.OuvrageID,auteur,Titre,annee,Isbn,nombre_dexemplaires, Categories.categoreID,libelle
+if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+    $id = $_GET['ouvrage_id'];
+    $quarygetdata = "SELECT  Ouvrages.OuvrageID,auteur,Titre,annee,Isbn,nombre_dexemplaires, Categories.categoreID,libelle
  from Ouvrages inner join  Ouvrage_Categorie  on  Ouvrage_Categorie.OuvrageID =Ouvrages.OuvrageID inner join
  Categories on Ouvrage_Categorie.categoreID =Categories.categoreID where Ouvrages.OuvrageID = :id";
 $stm = $pdo->prepare($quarygetdata);
-$stm->execute(["id"=>$id]);
+$stm->execute(["id" => $id]);
 $rusult = $stm->fetch(PDO::FETCH_ASSOC);
-
+}
 
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-  
+  $id=$_POST['ouvrage_id'];
+  $titre = $_POST['titre'];
+  $Auteur = $_POST['auteur'];
+  $annee = $_POST['annee'];
+
+  $isbn = $_POST['isbn'];
+  $nombre_dexemplaires = $_POST['nombre_dexemplaires'];
+  $categories= $_POST['categories'];
+$queryUPdateOV = "UPDATE Ouvrages  SET Titre = ?, 
+ auteur = ?, annee = ?, Isbn = ?, nombre_dexemplaires = ? WHERE OuvrageID = ?";
+$quaryUpdate="DELETE from   Ouvrage_Categorie  where OuvrageID = :id";
+$insertcate="INSERT into Ouvrage_Categorie(OuvrageID,categoreID) values(?,?)";
+$preupdateov=$pdo->prepare($queryUPdateOV);
+try {
+  $preupdateov->execute([$titre,$Auteur,$annee,$isbn,$nombre_dexemplaires,$id]);
+
+} catch (PDOException $e) {
+  exit;
+}
+$preupdateov=$pdo->prepare($quaryUpdate);
+$preupdateov->execute(["id"=>$id]);
+$preupdateov=$pdo->prepare($insertcate);
+
+foreach($categories as $cate)
+  $preupdateov->execute([$id,$cate]);
+header("Location: catalogue.php");
+
 
 }
 
@@ -52,19 +80,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <div class="carte">
 
-      <form class="formulaire" method="post" action="modifier-livre.html">
+      <form class="formulaire" method="post" action="modifier-livre.php">
 
-        <!-- PHP : champ caché pour renvoyer l'id au traitement -->
-        <input type="hidden" name="ouvrage_id" value="<?=   $id ?>">
+        <input type="hidden" name="ouvrage_id" value="<?= $id ?>">
 
         <div class="champ">
           <label for="titre">Titre *</label>
-          <input type="text" id="titre" name="titre" maxlength="100" value="<?=$rusult['Titre'] ?>" required>
+          <input type="text" id="titre" name="titre" maxlength="100" value="<?= $rusult['Titre'] ?>" required>
         </div>
 
         <div class="champ">
           <label for="auteur">Auteur *</label>
-          <input type="text" id="auteur" name="auteur" maxlength="50" value="<?=$rusult['auteur'] ?>" required>
+          <input type="text" id="auteur" name="auteur" maxlength="50" value="<?= $rusult['auteur'] ?>" required>
         </div>
 
         <div class="champ">
@@ -74,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <div class="champ">
           <label for="isbn">ISBN *</label>
-          <input type="text" id="isbn" name="isbn" maxlength="255" value="<?=$rusult['Isbn'] ?>" required>
+          <input type="text" id="isbn" name="isbn" maxlength="255" value="<?= $rusult['Isbn'] ?>" required>
         </div>
 
         <div class="champ">
@@ -86,37 +113,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
           <legend>Catégories * (une ou plusieurs)</legend>
           <div class="liste-cases">
 
-           <?php
-$categories = [
-    1 => 'Informatique',
-    2 => 'Roman',
-    3 => 'Science',
-    4 => 'Développement personnel',
-    5 => 'Histoire et stratégie'
-];
-
-$categories_ouvrage = array_column($rusult, 'categoreID');
-
-foreach ($categories as $id_categorie => $nom_categorie) {
-?>
-
-    <label>
-        <input type="checkbox"
-            name="categories[]"
-            value="<?= $id_categorie ?>"
-            <?= in_array($id_categorie, $categories_ouvrage) ? 'checked' : '' ?>>
-        <?= $nom_categorie ?>
-    </label>
-
-<?php } ?>
+            <label><input type="checkbox" name="categories[]" value="1" checked> Informatique</label>
+            <label><input type="checkbox" name="categories[]" value="2"> Roman</label>
+            <label><input type="checkbox" name="categories[]" value="3"> Science</label>
+            <label><input type="checkbox" name="categories[]" value="4"> Développement personnel</label>
+            <label><input type="checkbox" name="categories[]" value="5"> Histoire et stratégie</label>
           </div>
         </fieldset>
 
-        <div class="formulaire__actions">
-          <button type="submit" class="bouton">Mettre à jour</button>
-          <a href="catalogue.html" class="bouton bouton--secondaire">Annuler</a>
-        </div>
-      </form>
+    </div>
+    </fieldset>
+
+    <div class="formulaire__actions">
+      <button type="submit" class="bouton">Mettre à jour</button>
+      <a href="catalogue.php" class="bouton bouton--secondaire">Annuler</a>
+    </div>
+    </form>
     </div>
   </main>
 
