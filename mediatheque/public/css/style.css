@@ -1,0 +1,354 @@
+/* ============================================
+   Médiathèque - feuille de style unique
+   ============================================ */
+
+:root {
+  --couleur-principale: #1f4e79;
+  --couleur-principale-fonce: #163a5a;
+  --couleur-fond: #f4f6f8;
+  --couleur-carte: #ffffff;
+  --couleur-texte: #222222;
+  --couleur-texte-doux: #667085;
+  --couleur-bordure: #d9dee5;
+  --couleur-succes: #1e7e4a;
+  --couleur-erreur: #b42318;
+  --couleur-alerte: #b54708;
+  --rayon: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.5;
+}
+
+/* ---------- En-tête et navigation ---------- */
+
+.entete {
+  background: var(--couleur-principale);
+  color: #fff;
+}
+
+.entete__contenu {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.entete__titre {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.navigation {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.navigation a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: var(--rayon);
+}
+
+.navigation a:hover,
+.navigation a.actif {
+  background: var(--couleur-principale-fonce);
+}
+
+/* ---------- Mise en page ---------- */
+
+.conteneur {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+.carte {
+  background: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.titre-page {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+.barre-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-block;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--rayon);
+  background: var(--couleur-principale);
+  color: #fff;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  background: var(--couleur-principale-fonce);
+}
+
+.bouton--secondaire {
+  background: #e4e7ec;
+  color: var(--couleur-texte);
+}
+
+.bouton--secondaire:hover {
+  background: #d0d5dd;
+}
+
+.bouton--danger {
+  background: var(--couleur-erreur);
+}
+
+.bouton--danger:hover {
+  background: #912018;
+}
+
+.bouton--petit {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Formulaires ---------- */
+
+.formulaire {
+  max-width: 560px;
+}
+
+.champ {
+  margin-bottom: 16px;
+}
+
+.champ label,
+.champ legend {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.champ input[type="text"],
+.champ input[type="email"],
+.champ input[type="password"],
+.champ input[type="number"],
+.champ input[type="date"],
+.champ select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  font-size: 1rem;
+}
+
+.champ input:focus,
+.champ select:focus {
+  outline: 2px solid var(--couleur-principale);
+  border-color: var(--couleur-principale);
+}
+
+.champ__aide {
+  color: var(--couleur-texte-doux);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.champ__erreur {
+  color: var(--couleur-erreur);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+fieldset.champ {
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 12px;
+}
+
+.liste-cases label {
+  display: block;
+  font-weight: normal;
+  margin-bottom: 4px;
+}
+
+.formulaire__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.formulaire-recherche {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.formulaire-recherche input[type="text"] {
+  padding: 8px 10px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  min-width: 260px;
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+  padding: 12px 14px;
+  border-radius: var(--rayon);
+  margin-bottom: 16px;
+  border: 1px solid;
+}
+
+.message--succes {
+  background: #ecfdf3;
+  border-color: #abefc6;
+  color: var(--couleur-succes);
+}
+
+.message--erreur {
+  background: #fef3f2;
+  border-color: #fecdca;
+  color: var(--couleur-erreur);
+}
+
+.message--info {
+  background: #eff8ff;
+  border-color: #b2ddff;
+  color: var(--couleur-principale);
+}
+
+/* ---------- Tableaux ---------- */
+
+.tableau-conteneur {
+  overflow-x: auto;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--couleur-carte);
+}
+
+.tableau th,
+.tableau td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.tableau th {
+  background: #eef2f6;
+  font-size: 0.9rem;
+}
+
+.tableau tr:hover td {
+  background: #fafbfc;
+}
+
+.tableau__actions {
+  white-space: nowrap;
+}
+
+.tableau__actions form {
+  display: inline;
+}
+
+.tableau__actions .bouton + .bouton {
+  margin-left: 6px;
+}
+
+/* ---------- Badges de statut ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.badge--en-cours {
+  background: #fffaeb;
+  color: var(--couleur-alerte);
+}
+
+.badge--rendu {
+  background: #ecfdf3;
+  color: var(--couleur-succes);
+}
+
+.badge--retard {
+  background: #fef3f2;
+  color: var(--couleur-erreur);
+}
+
+/* ---------- Page de connexion ---------- */
+
+.page-connexion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.carte-connexion {
+  width: 100%;
+  max-width: 380px;
+}
+
+.carte-connexion h1 {
+  margin-top: 0;
+  text-align: center;
+  color: var(--couleur-principale);
+}
+
+.carte-connexion .bouton {
+  width: 100%;
+}
+
+/* ---------- Pied de page ---------- */
+
+.pied-de-page {
+  text-align: center;
+  color: var(--couleur-texte-doux);
+  font-size: 0.85rem;
+  padding: 20px;
+}
+
+/* ---------- Petits écrans ---------- */
+
+@media (max-width: 600px) {
+  .formulaire-recherche input[type="text"] {
+    min-width: 0;
+    width: 100%;
+  }
+}
